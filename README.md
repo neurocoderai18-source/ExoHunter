@@ -1,5 +1,37 @@
 # ExoHunter
 
+**What happens to a faint transit when a neural network stores its weights in four bits?**
+
+[Read the V2 study](docs/research_v2.pdf) · [Markdown report](docs/research_v2.md) · [Reproduce V2](docs/reproduction_v2.md) · [Measurements](results/v2/) · [Archive manifests](data/v2/) · [Figures](figures/v2/)
+
+ExoHunter is an independent, AI-assisted student study of public NASA Kepler and TESS light curves. **Blind search** estimates a period from time and flux alone. **Candidate vetting** uses the supplied period, epoch and duration to ask whether a folded event resembles a labelled planet. Neither task confirms a planet. There is no NASA affiliation or endorsement.
+
+![Measured positive fraction by nominal transit depth and weight representation](figures/v2/06_precision.png)
+
+At the original decision threshold, reconstructed INT4 weights lost nine of 270 weak synthetic detections relative to FP32. Strong-signal recall stayed at 98.1%. The paired difference in recall changes was **−3.33 percentage points** (95% host bootstrap interval −5.19 to −1.48). The experiment used 30 real stellar backgrounds. INT4 cut the five-network parameter payload from 154,260 to 23,220 bytes. Inference used reconstructed floating-point weights and showed no speedup. [Paired changes](results/v2/contrasts.csv) · [Timing and error](results/v2/runtime.csv)
+
+## What changed in the follow-up?
+
+| Experiment | Result | Scope |
+|---|---|---|
+| [Longer coverage](results/v2/search_summary.csv) | 13, 16 and 19 direct period matches out of 25 | Same confirmed hosts across Q3, Q3 + Q4 and Q2–4. Filtered BLS, 1% tolerance, before strength cuts. |
+| [Blind versus supplied timing](results/v2/recovery.csv) | At 100 ppm, 13/90 versus 77/90 | Synthetic signals on Kepler backgrounds. Without injections, 33/90 searches triggered and 19/90 folds classified positive. |
+| [External validation](results/v2/paired.csv) | 62.4% accuracy on 149 new TESS hosts | The original 55 reached 78.2%. These populations are reported separately. |
+| [Selective prediction](results/v2/calibration.csv) | 67.4% accuracy on the 92/149 retained new TESS events | 61.7% coverage at 0.80 confidence. Kepler temperature scaling changed Brier score only from .265 to .263. |
+| [Model comparison](results/v2/paired.csv) | Dual CNN minus random forest PR area +.00082 | The historical Kepler 95% paired interval spans −.062 to +.064. No reliable winner on this measure. |
+
+The cumulative archive contains **1,536 verified FITS products and 9,643,430 raw rows** before exclusions. The retained panels contain **1,388 distinct hosts**, including 37 unresolved candidates. The follow-up reused the original five checkpoints and added disjoint Kepler calibration and evaluation panels.
+
+## Try the research dashboard
+
+Install [the dependencies](docs/reproduction_v2.md), then run `python -m streamlit run app.py`. The ten workspaces use cached examples offline. In Precision Lab, change the radius, geometry, noise and weight representation. The live prediction changes while the measured recovery curves stay fixed. Stellar Explorer links real events to their archive records.
+
+![Precision Lab with a synthetic light curve and measured performance](docs/precision_lab.png)
+
+## Historical V1 study
+
+The following results refer only to the [original snapshot](https://github.com/neurocoderai18-source/ExoHunter/tree/4dde6d799aa1e4383bdb08fc6a793e939650f46e). The follow-up above keeps these figures and measurements intact.
+
 **Can a network trained on one quarter of Kepler photometry recognize planet-like events from a different telescope?**
 
 [Research report](docs/research_report.pdf) · [Methods](docs/research_report.md) · [Reproduce the study](docs/reproduction.md) · [Results](results/metrics.csv) · [Archive manifest](data/source_manifest.csv)

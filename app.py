@@ -161,6 +161,8 @@ pages = [
     "Cross-Mission Evaluation",
     "Model Comparison",
     "Scientific Findings",
+    "Precision Lab",
+    "Validation Study",
 ]
 with st.sidebar:
     st.markdown(
@@ -169,23 +171,41 @@ with st.sidebar:
     )
     st.caption("Transit photometry  /  Research edition")
     st.divider()
-    page = st.radio("Workspace", pages, label_visibility="collapsed")
+    page = st.radio("Workspace", pages[8:] + pages[:8], label_visibility="collapsed")
     st.divider()
+    if page in pages[8:]:
+        st.caption("V2   /   Numerical precision and independent validation")
+        st.caption(
+            "Synthetic controls and new cohorts are separate from the original V1 dashboard below."
+        )
+        if Path("docs/research_v2.pdf").exists():
+            st.download_button(
+                "Download V2 report",
+                Path("docs/research_v2.pdf").read_bytes(),
+                "ExoHunter-V2.pdf",
+            )
+    else:
+        st.caption("V1   /   Historical study")
     local = Path("data/processed")
-    offline = st.toggle("Precomputed demo", value=True)
+    offline = True if page in pages[8:] else st.toggle("Precomputed demo", value=True)
     available = (
         demo if offline else [e for e in df.index if (local / (e + ".npz")).exists()]
     )
     if not available:
         st.caption("No full cache present. Using demonstration targets.")
         available = demo
-    ev = st.selectbox(
-        "Observation",
-        available,
-        index=available.index(demo[1]) if demo[1] in available else 0,
+    ev = (
+        demo[1]
+        if page in pages[8:]
+        else st.selectbox(
+            "Observation",
+            available,
+            index=available.index(demo[1]) if demo[1] in available else 0,
+        )
     )
     row = df.loc[ev]
-    st.caption(f"{row.mission}  ·  {row.split}  ·  {row.disposition}")
+    if page not in pages[8:]:
+        st.caption(f"{row.mission}  ·  {row.split}  ·  {row.disposition}")
     st.caption(
         "Independent student project using public NASA data. No NASA affiliation."
     )
@@ -214,7 +234,15 @@ over(
     )
 )
 st.title(page)
-if page == pages[0]:
+if page == pages[8]:
+    from v2.dashboard import laboratory
+
+    laboratory(metrics, show)
+elif page == pages[9]:
+    from v2.dashboard import comparison
+
+    comparison(metrics, show)
+elif page == pages[0]:
     metrics(
         [
             ("Unique stars", f"{len(df):,}"),
@@ -262,6 +290,12 @@ if page == pages[0]:
     )
     chart(km, ["balanced", "pr_auc"])
 elif page == pages[1]:
+    product = row["product"]
+    source = load("data/source_manifest.csv").set_index("product").loc[product]
+    st.markdown(
+        f"[MAST observation]({source.url})  ·  {ev}  ·  {product}  ·  release {int(source.release)}"
+    )
+    st.caption(f"SHA-256  {source.sha256}")
     metrics(
         [
             ("Target", host),
