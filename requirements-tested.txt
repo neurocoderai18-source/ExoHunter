@@ -1,0 +1,14 @@
+astropy==8.0.3
+astroquery==0.4.12
+joblib==1.6.0
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==2.3.3
+plotly==7.2.0
+pytest==9.2.0
+requests==2.34.2
+scikit-learn==1.10.0
+scipy==1.18.1
+streamlit==1.68.0
+threadpoolctl==3.8.0
+torch==2.9.1+cu128
