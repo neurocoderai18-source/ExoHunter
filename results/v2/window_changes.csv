@@ -1,0 +1,3 @@
+contrast,hosts,mean,lower,upper
+2 vs 1,25,0.12,-0.04,0.28
+3 vs 1,25,0.24,0.08,0.4

@@ -1,0 +1,33 @@
+{
+  "python": "3.12.10",
+  "os": "Windows",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "cuda": "12.8",
+  "versions": {
+    "torch": "2.9.1+cu128",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1",
+    "astropy": "8.0.3",
+    "scikit-learn": "1.10.0",
+    "numba": "0.68.1",
+    "batman-package": "2.5.3",
+    "transitleastsquares": "2.3.0",
+    "streamlit": "1.68.0",
+    "plotly": "7.2.0",
+    "pytest": "9.2.0"
+  },
+  "sha256": {
+    "v2/protocol.json": "3e5d8cd390c9d9b5bdb74cfdcf4e1c63ac19aa34de49f39461d453fe3cd85c1a",
+    "results/demo.pt": "3e580dc0e8824fcc5244e14bec2f34f8f3a312c776eb4c4f43adc6e53414f2d1",
+    "data/selection.csv": "cb152bc30c423f160eddd65a688385ab18d208d64affffff09c6efcaf89e21ef",
+    "data/source_manifest.csv": "98bbe3c4308d6c26f8673196b903922af45da848604b12c02a95adfa691b1b6c",
+    "data/masks.csv": "28f39c6e19f80c305f86ce661e797755544a88e262d86db17c8d781802e5447d",
+    "data/v2/indices.csv": "d503f4035c036fd18e931fa3b7f48a5bcfbc0a6793e898d116d47618c2ec8b2b",
+    "data/v2/kepler.csv": "04f611039b0c457bb667a654a8ef903db403698eba40052adc6fc135447e2a85",
+    "data/v2/kepler_products.csv": "254a2ba040525a59a913a8b624addb19ddc890a05c3073f31e396015bb49f9de",
+    "data/v2/tess.csv": "ad04907dfdb3c682c603a6ecbfbb4d5cd27a8c5fc9f2090ec6a9aae053f608a9",
+    "data/v2/tess_products.csv": "00ff9b057f8425840443f97dff96dbb8e3e08543d81bdacb2ef2acdcec0b6ca2"
+  }
+}

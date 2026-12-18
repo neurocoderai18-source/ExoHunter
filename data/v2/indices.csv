@@ -1,0 +1,9 @@
+sector,url,sha256,retrieved
+2,https://archive.stsci.edu/missions/tess/download_scripts/sector/tesscurl_sector_2_lc.sh,9d02be8d18750dfef9dbed2af1306d9c3c314b9073b0fc21491fb4a36ed28a25,2026-12-18T21:58:23.532322+00:00
+3,https://archive.stsci.edu/missions/tess/download_scripts/sector/tesscurl_sector_3_lc.sh,fbfbcec3e58e7125ae66db0fe157a26950b1d638d8f9524a01d0c8596ce5167e,2026-12-18T21:58:31.396527+00:00
+4,https://archive.stsci.edu/missions/tess/download_scripts/sector/tesscurl_sector_4_lc.sh,00aa14ad6aa9441c76e98164c6f23dd73794c1f4ca747a152d8c53a79300ea1c,2026-12-18T21:58:52.698189+00:00
+5,https://archive.stsci.edu/missions/tess/download_scripts/sector/tesscurl_sector_5_lc.sh,2eac4f217f9e765b6fe618c31421af3f6c485697143c480bce30dfac46ca68ad,2026-12-18T21:59:36.558127+00:00
+6,https://archive.stsci.edu/missions/tess/download_scripts/sector/tesscurl_sector_6_lc.sh,5442c8847f54aac3ae2c3e4ae8be351a1635328903a11376a84dfd5b8364cd5c,2026-12-18T21:59:46.289851+00:00
+7,https://archive.stsci.edu/missions/tess/download_scripts/sector/tesscurl_sector_7_lc.sh,f6ce6cebd725c7305885b08af58189cc4b917037088d4b6593cd9cab8edea8bc,2026-12-18T21:59:55.553504+00:00
+8,https://archive.stsci.edu/missions/tess/download_scripts/sector/tesscurl_sector_8_lc.sh,183a93961e1b891d39b2537fb206753aa75a3146b17e0df403612c2f92556523,2026-12-18T22:00:31.646984+00:00
+9,https://archive.stsci.edu/missions/tess/download_scripts/sector/tesscurl_sector_9_lc.sh,086772a884d8b3340c10fe527e9f4dc473b4118c5c4d43b85808281e3d0b8ec5,2026-12-18T22:00:40.802612+00:00
