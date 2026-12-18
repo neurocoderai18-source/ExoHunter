@@ -1,0 +1,12 @@
+{
+  "folder": "models/c85e190fa49c",
+  "seeds": [
+    7,
+    19,
+    41,
+    67,
+    101
+  ],
+  "device": "cuda",
+  "torch": "2.9.1+cu128"
+}

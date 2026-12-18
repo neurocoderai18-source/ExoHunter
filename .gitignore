@@ -18,3 +18,4 @@ __pycache__/
 *.joblib
 *.pt
 !results/demo.pt
+periodogram.csv

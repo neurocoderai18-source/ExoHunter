@@ -1,0 +1,3 @@
+dtype,device,batch,bytes,ms,accuracy,agreement,weak_n,weak_recall,weak_agreement
+torch.float32,NVIDIA GeForce RTX 4050 Laptop GPU,155,154260,5.317050003213808,0.832258064516129,1.0,540,0.7092592592592593,1.0
+torch.float16,NVIDIA GeForce RTX 4050 Laptop GPU,155,77130,5.388699995819479,0.832258064516129,1.0,540,0.7092592592592593,1.0
